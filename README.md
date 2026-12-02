@@ -49,7 +49,7 @@ All models start from ImageNet-pretrained weights (torchvision) and are fine-tun
 ## Workflow
 
 1. **Dataset audit** — done; see [`docs/dataset_audit.md`](docs/dataset_audit.md).
-2. **Data acquisition** — download the official resized JPEG archive, which keeps EXIF GPS (not yet done).
+2. **Data acquisition** — done. The official resized JPEG archive (`ladi_v2_resized.tar.gz`, which keeps EXIF GPS) has been acquired locally and verified by size and SHA-256. Raw imagery stays git-ignored. Reproducible download and verification steps are in [`docs/data_acquisition.md`](docs/data_acquisition.md).
 3. **Split design (frozen; see [`docs/methodology.md`](docs/methodology.md))**
    - The official 2023 test set is **untouched** until final evaluation and is never used for model selection.
    - The official validation split shares events with training, so it is **not** used as the model-selection criterion.

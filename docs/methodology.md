@@ -41,7 +41,7 @@ The study uses the **12-label v2a set** as its primary target:
 
 | Item | Decision |
 |---|---|
-| Image source (FROZEN) | Official MIT LL `ladi_v2_resized.tar.gz` (JPEG, at most 1800×1200, EXIF GPS kept). Chosen over the Hugging Face Arrow shards because those remove EXIF, which the geospatial analysis needs. Not downloaded yet. |
+| Image source (FROZEN) | Official MIT LL `ladi_v2_resized.tar.gz` (JPEG, at most 1800×1200, EXIF GPS kept). Chosen over the Hugging Face Arrow shards because those remove EXIF, which the geospatial analysis needs. Downloaded locally and verified by size and SHA-256 (see `data_acquisition.md`). |
 | Label files (FROZEN) | `ladi_v2a_labels_{train,val,test}_resized.csv` from the official archive or S3 |
 | Test deduplication (FROZEN) | Test rows are deduplicated by `url`: 1,163 rows → 1,049 unique images. All duplicates have identical labels. |
 | Forbidden file (FROZEN) | `*_train_full*.csv` must never be read by training code, because it contains the test images |
