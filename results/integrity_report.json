@@ -1,0 +1,87 @@
+{
+  "assignment_sha256": "33c96cad00df8c87d8cf7c44916721e46ea16c9318f03a4c04a673f73470ad8f",
+  "dev_index": {
+    "dev_images": 8923,
+    "fold_sizes": [
+      2436,
+      1964,
+      1468,
+      1441,
+      1614
+    ]
+  },
+  "cache": {
+    "cache_files": 8923,
+    "test_files_in_cache": 0
+  },
+  "hash_leakage": {
+    "dev_test_exact_duplicates": 0,
+    "cross_fold_exact_duplicates": 0,
+    "test_hashes_checked": 1046
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "train": 6487,
+      "val": 2436,
+      "val_event_groups": 6
+    },
+    {
+      "fold": 1,
+      "train": 6959,
+      "val": 1964,
+      "val_event_groups": 7
+    },
+    {
+      "fold": 2,
+      "train": 7455,
+      "val": 1468,
+      "val_event_groups": 11
+    },
+    {
+      "fold": 3,
+      "train": 7482,
+      "val": 1441,
+      "val_event_groups": 22
+    },
+    {
+      "fold": 4,
+      "train": 7309,
+      "val": 1614,
+      "val_event_groups": 10
+    }
+  ],
+  "status": "PASS",
+  "negative_tests": [
+    {
+      "guard": "test label file blocked",
+      "tripped": true,
+      "message": "Development code attempted to open a non-development label file: data/metadata/ladi_v2_labels/ladi_v2a_labels_test_resized.csv"
+    },
+    {
+      "guard": "train_full label file blocked",
+      "tripped": true,
+      "message": "Development code attempted to open a non-development label file: data/metadata/ladi_v2_labels/ladi_v2a_labels_train_full_resized.csv"
+    },
+    {
+      "guard": "test row rejected by Dataset",
+      "tripped": true,
+      "message": "LadiDevDataset received non-development rows"
+    },
+    {
+      "guard": "non-cache image dir rejected",
+      "tripped": true,
+      "message": "LadiDevDataset may only read the development cache"
+    },
+    {
+      "guard": "event-group overlap detected",
+      "tripped": true,
+      "message": "fold 0: event_group overlap between train and validation: ['2015-12_midwest_flooding']"
+    },
+    {
+      "guard": "test id in index detected",
+      "tripped": true,
+      "message": "1 official test images found in the development index"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+model,weights,params_m,state_dict_mb,device,infer_ms_per_img_bs32,infer_img_per_s_bs32,train_batch_size,train_img_per_s,peak_gpu_mb,status
+resnet50,IMAGENET1K_V2,23.53,94.4,NVIDIA GeForce RTX 2050,2.337,428,32,135.7,1848,ok
+efficientnet_b0,IMAGENET1K_V1,4.02,16.4,NVIDIA GeForce RTX 2050,1.094,914,32,241.0,1521,ok
+mobilenet_v3_large,IMAGENET1K_V2,4.22,17.1,NVIDIA GeForce RTX 2050,0.676,1478,32,403.0,843,ok

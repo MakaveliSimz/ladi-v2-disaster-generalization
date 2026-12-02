@@ -1,6 +1,12 @@
 # Deep learning
+# On Windows/Linux with an NVIDIA GPU, install the CUDA build first, e.g.:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130
+# (plain `pip install torch` on Windows installs the CPU-only wheel)
 torch>=2.2
 torchvision>=0.17
+
+# Configuration
+pyyaml>=6.0
 
 # Data handling
 pandas>=2.0

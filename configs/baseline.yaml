@@ -1,0 +1,20 @@
+# Baseline training defaults shared by all three architectures (methodology §6: same
+# pipeline, same tuning budget, same seeds). Command-line flags override these values.
+train:
+  epochs: 20
+  batch_size: 32          # fits all three models with AMP fp16 on a 4 GB RTX 2050
+  lr: 3.0e-4              # AdamW
+  weight_decay: 1.0e-4
+  warmup_epochs: 1        # linear warmup, then cosine decay to 0
+  pos_weight: sqrt        # none | sqrt | inverse  (CV hyperparameter, from training folds only)
+  seed: 1
+  workers: 0              # validated stable setting on this Windows / RTX 2050 setup; multi-worker
+                          # loading caused CUDA out-of-memory failures (driver instability) in smoke tests
+  deterministic: true
+
+# Grouped-CV search space. Identical for every architecture. Not yet run.
+search:
+  lr: [1.0e-4, 3.0e-4, 1.0e-3]
+  pos_weight: [none, sqrt]
+  seeds_cv: [1]
+  seeds_final: [1, 2, 3]
