@@ -101,26 +101,75 @@ def rng_state() -> dict:
 def restore_rng_state(s: dict) -> None:
     random.setstate(s["python"])
     np.random.set_state(s["numpy"])
-    torch.set_rng_state(s["torch"])
+    # RNG states must be CPU ByteTensors; torch.load(map_location="cuda") would have moved them.
+    torch.set_rng_state(s["torch"].cpu())
     if s.get("cuda") is not None and torch.cuda.is_available():
-        torch.cuda.set_rng_state_all(s["cuda"])
+        torch.cuda.set_rng_state_all([t.cpu() for t in s["cuda"]])
 
 
-def save_checkpoint(path: Path, *, model, optimizer, scheduler, scaler, epoch: int,
-                    best_metric: float, best_epoch: int, config: dict) -> None:
+# ---------------------------------------------------------------------------
+# Checkpoints. Retention policy:
+#   last.pt  - kind "resume": full training state (model, optimizer, scheduler, AMP scaler,
+#              RNG, epoch, best metric/epoch, config, assignment hash). Overwritten every
+#              epoch. Kept if a run crashes or is stopped; deleted when the run completes.
+#              The ONLY file --resume may load.
+#   best.pt  - kind "weights": model weights + best epoch, best validation mAP, model name,
+#              config, assignment hash and git commit. No optimizer/scheduler/scaler/RNG.
+#              Written for CV runs whenever validation mAP improves.
+#   final.pt - kind "weights": same format, written once at the end of a --full-dev run;
+#              its SHA-256 is recorded in the run summary.
+# ---------------------------------------------------------------------------
+RESUME, WEIGHTS = "resume", "weights"
+
+
+def _atomic_save(obj: dict, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
-    torch.save({
+    torch.save(obj, tmp)
+    os.replace(tmp, path)  # atomic: a crash never leaves a half-written checkpoint
+
+
+def save_resume_checkpoint(path: Path, *, model, optimizer, scheduler, scaler, epoch: int,
+                           best_metric: float, best_epoch: int, config: dict) -> None:
+    _atomic_save({
+        "kind": RESUME,
         "model": model.state_dict(), "optimizer": optimizer.state_dict(),
         "scheduler": scheduler.state_dict(), "scaler": scaler.state_dict() if scaler else None,
         "epoch": epoch, "best_metric": best_metric, "best_epoch": best_epoch,
         "config": config, "rng": rng_state(), "assignment_sha256": C.FROZEN_ASSIGNMENTS_SHA256,
-    }, tmp)
-    os.replace(tmp, path)  # atomic: a crash never leaves a half-written checkpoint
+    }, path)
 
 
-def load_checkpoint(path: Path, map_location="cpu") -> dict:
+def save_weights_checkpoint(path: Path, *, model, model_name: str, best_epoch: int,
+                            best_val_mAP: float | None, config: dict, git_commit: str) -> None:
+    _atomic_save({
+        "kind": WEIGHTS,
+        "model": model.state_dict(), "model_name": model_name,
+        "best_epoch": best_epoch, "best_val_mAP": best_val_mAP, "config": config,
+        "assignment_sha256": C.FROZEN_ASSIGNMENTS_SHA256, "git_commit": git_commit,
+    }, path)
+
+
+def load_checkpoint(path: Path, map_location="cpu", kind: str | None = None) -> dict:
     ck = torch.load(path, map_location=map_location, weights_only=False)
     if ck.get("assignment_sha256") != C.FROZEN_ASSIGNMENTS_SHA256:
         raise RuntimeError("checkpoint was produced with a different fold assignment")
+    if kind is not None and ck.get("kind") != kind:
+        raise RuntimeError(f"{path} is a '{ck.get('kind')}' checkpoint, expected '{kind}'")
     return ck
+
+
+def load_resume_checkpoint(ck_dir: Path, map_location="cpu") -> dict:
+    """Resume state comes only from <ck_dir>/last.pt; best.pt / final.pt are never used."""
+    path = Path(ck_dir) / "last.pt"
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Cannot resume: {path} does not exist. Either the run never started, or it completed "
+            f"successfully (last.pt is deleted on completion). best.pt is weights-only and cannot be "
+            f"used to resume; start a new run instead.")
+    return load_checkpoint(path, map_location=map_location, kind=RESUME)
+
+
+def load_weights(path: Path, map_location="cpu") -> dict:
+    """Load a weights-only checkpoint (best.pt / final.pt) for inference or analysis."""
+    return load_checkpoint(path, map_location=map_location, kind=WEIGHTS)

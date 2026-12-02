@@ -10,6 +10,12 @@ Examples
   # final fit on all 8,923 development images for a fixed epoch count (no validation)
   .venv/Scripts/python -P src/train_cv.py --config configs/baseline.yaml --model resnet50 --full-dev --epochs 12 --seed 1
 
+Checkpoints (checkpoints/<run-id>/; policy in src/ladi/utils.py):
+  last.pt  full resumable state, overwritten each epoch; kept if the run crashes or is
+           stopped, deleted when the run completes. --resume loads only this file.
+  best.pt  CV runs: weights-only, best validation-mAP epoch.
+  final.pt --full-dev runs: weights-only final model; SHA-256 recorded in summary.json.
+
 There is no test-set evaluation in this script by design. The official 2023 test
 set cannot be reached from here: the index is built from the train/val label files
 only, and images are read only from the development cache.
@@ -36,8 +42,9 @@ from ladi import integrity
 from ladi.data import LadiDevDataset, build_transforms, fold_split, load_dev_index, subsample
 from ladi.metrics import compute_metrics
 from ladi.models import build_model, count_parameters, state_dict_megabytes
-from ladi.utils import (CsvLogger, environment_info, load_checkpoint, make_generator, restore_rng_state,
-                        save_checkpoint, seed_worker, set_seed, write_json)
+from ladi.utils import (CsvLogger, environment_info, git_commit, load_resume_checkpoint, make_generator,
+                        restore_rng_state, save_resume_checkpoint, save_weights_checkpoint, seed_worker,
+                        set_seed, write_json)
 
 
 def parse_args() -> argparse.Namespace:
@@ -54,8 +61,9 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--max-val", type=int, help="smoke test: cap validation images (event-stratified)")
     ap.add_argument("--no-amp", action="store_true")
     ap.add_argument("--run-id")
-    ap.add_argument("--resume", action="store_true", help="continue from checkpoints/<run-id>/last.pt")
-    ap.add_argument("--stop-after", type=int, help="stop after this epoch (to test resume)")
+    ap.add_argument("--resume", action="store_true",
+                    help="continue from checkpoints/<run-id>/last.pt (the only resumable checkpoint)")
+    ap.add_argument("--stop-after", type=int, help="stop after this epoch, keeping last.pt (to test resume)")
     return ap.parse_args()
 
 
@@ -119,7 +127,11 @@ def main() -> None:
     tag = "full" if cfg["full_dev"] else f"f{cfg['fold']}"
     run_id = args.run_id or f"{cfg['model']}_{tag}_s{cfg['seed']}_{time.strftime('%Y%m%d-%H%M%S')}"
     run_dir, ck_dir = C.RUNS_DIR / run_id, C.CHECKPOINT_DIR / run_id
+    if args.resume and not (ck_dir / "last.pt").exists():
+        raise SystemExit(f"--resume: {ck_dir / 'last.pt'} not found. Nothing to resume (the run never "
+                         f"started, or it completed and last.pt was deleted). best.pt cannot be used to resume.")
     run_dir.mkdir(parents=True, exist_ok=True)
+    commit = git_commit()
 
     # ---- data + integrity gate (refuses to train on any failure) ----
     index = load_dev_index()
@@ -154,7 +166,7 @@ def main() -> None:
 
     start_epoch, best_metric, best_epoch = 1, -1.0, 0
     if args.resume:
-        ck = load_checkpoint(ck_dir / "last.pt", map_location=device)
+        ck = load_resume_checkpoint(ck_dir, map_location=device)
         model.load_state_dict(ck["model"]); opt.load_state_dict(ck["optimizer"])
         sched.load_state_dict(ck["scheduler"])
         if ck["scaler"]:
@@ -199,8 +211,9 @@ def main() -> None:
                        val_macro_auroc=m["macro_auroc"], val_s=round(time.perf_counter() - t1, 1))
             if m["mAP"] is not None and m["mAP"] > best_metric:
                 best_metric, best_epoch = m["mAP"], epoch
-                save_checkpoint(ck_dir / "best.pt", model=model, optimizer=opt, scheduler=sched, scaler=scaler,
-                                epoch=epoch, best_metric=best_metric, best_epoch=best_epoch, config=cfg)
+                save_weights_checkpoint(ck_dir / "best.pt", model=model, model_name=cfg["model"],
+                                        best_epoch=best_epoch, best_val_mAP=best_metric, config=cfg,
+                                        git_commit=commit)
                 pred_dir = run_dir / C.PREDICTION_SUBDIR
                 pred_dir.mkdir(exist_ok=True)
                 oof = pd.DataFrame(probs, columns=C.LABELS)
@@ -213,16 +226,30 @@ def main() -> None:
         log.log(row)
         print(" ".join(f"{k}={v:.4f}" if isinstance(v, float) else f"{k}={v}" for k, v in row.items()), flush=True)
 
-        save_checkpoint(ck_dir / "last.pt", model=model, optimizer=opt, scheduler=sched, scaler=scaler,
-                        epoch=epoch, best_metric=best_metric, best_epoch=best_epoch, config=cfg)
-        if args.stop_after and epoch >= args.stop_after:
-            print(f"stopping after epoch {epoch} (--stop-after)")
+        save_resume_checkpoint(ck_dir / "last.pt", model=model, optimizer=opt, scheduler=sched, scaler=scaler,
+                               epoch=epoch, best_metric=best_metric, best_epoch=best_epoch, config=cfg)
+        if args.stop_after and epoch >= args.stop_after and epoch < cfg["epochs"]:
+            print(f"stopping after epoch {epoch} (--stop-after); last.pt kept for --resume")
             return
 
-    write_json(run_dir / "summary.json", {"run_id": run_id, "model": cfg["model"], "fold": cfg["fold"],
-                                           "seed": cfg["seed"], "epochs": cfg["epochs"],
-                                           "best_epoch": best_epoch, "best_val_mAP": best_metric,
-                                           "status": "complete"})
+    # ---- successful completion: final weights (full-dev), summary, then drop the resume state ----
+    summary = {"run_id": run_id, "model": cfg["model"], "fold": cfg["fold"], "full_dev": cfg["full_dev"],
+               "seed": cfg["seed"], "epochs": cfg["epochs"], "git_commit": commit, "status": "complete"}
+    if cfg["full_dev"]:
+        final = ck_dir / "final.pt"
+        save_weights_checkpoint(final, model=model, model_name=cfg["model"], best_epoch=cfg["epochs"],
+                                best_val_mAP=None, config=cfg, git_commit=commit)
+        summary.update(checkpoint="final.pt", checkpoint_sha256=integrity.sha256_file(final),
+                       checkpoint_bytes=final.stat().st_size)
+    else:
+        best = ck_dir / "best.pt"
+        summary.update(best_epoch=best_epoch, best_val_mAP=best_metric)
+        if best.exists():
+            summary.update(checkpoint="best.pt", checkpoint_sha256=integrity.sha256_file(best),
+                           checkpoint_bytes=best.stat().st_size)
+    write_json(run_dir / "summary.json", summary)
+    (ck_dir / "last.pt").unlink(missing_ok=True)  # resume state no longer needed once complete
+    print(f"run complete: {run_id}; last.pt removed; kept {summary.get('checkpoint', 'no checkpoint')}")
 
 
 if __name__ == "__main__":  # required on Windows for multi-worker DataLoader
