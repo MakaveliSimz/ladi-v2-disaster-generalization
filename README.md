@@ -14,11 +14,15 @@ Compare **ResNet-50**, **EfficientNet-B0**, and **MobileNetV3** for **multi-labe
 
 ## Dataset
 
-**LADI v2 (Low Altitude Disaster Imagery, version 2)** — aerial images collected by the Civil Air Patrol after disasters in the United States, annotated with multiple labels describing damage and infrastructure. Images come with metadata, including geographic coordinates and event information, which this project uses for event-based splits and mapping.
+**LADI v2 (Low Altitude Disaster Imagery, version 2)** — aerial images collected by the Civil Air Patrol after disasters in the United States, annotated with multiple labels describing damage and infrastructure. The official label files contain no event or location columns. Event groups are derived from image source folders, and coordinates come from image EXIF GPS (see [`docs/dataset_audit.md`](docs/dataset_audit.md)).
 
 - Task type: multi-label image classification
-- Key metadata used: event identifier, timestamp, latitude/longitude
-- Raw data is **not** stored in this repository (see `.gitignore`). Download and preprocessing instructions will be added to `docs/`.
+- **Label set: LADI v2a (12 labels), primary**
+- **Development data:** official train + validation (8,923 images, 2015–2022 events)
+- **Final test data:** official 2023 test set (1,049 unique images, 7 unseen events), **kept untouched until final evaluation**
+- Raw data is **not** stored in this repository (see `.gitignore`).
+
+The full study design is in [`docs/methodology.md`](docs/methodology.md).
 
 ## Planned Models
 
@@ -35,22 +39,24 @@ All models start from ImageNet-pretrained weights (torchvision) and are fine-tun
 - **Mean Average Precision (mAP)** — primary metric
 - **Macro and micro F1-score**
 - **Per-label precision, recall, F1, and AP**
-- **ROC-AUC** (macro)
+- **AUROC** (macro and per label), only where valid (the label has both positives and negatives in the evaluated set)
 - **Hamming loss**
-- **Per-event performance** on held-out events, and variation across events
+- **Per-event performance** on held-out events, and variation across events (only for label–event pairs with at least 5 positives)
+- **95% bootstrap confidence intervals** on test metrics, especially for sparse labels, plus paired bootstrap for model comparisons
 - **Generalization gap** (only if an in-distribution baseline is added): difference between in-distribution and held-out-event performance
 - **Efficiency:** parameter count, model size, inference time per image
 
 ## Workflow
 
-1. **Data acquisition** — download LADI v2 and its metadata (not yet done).
-2. **Exploratory analysis** — label distribution, co-occurrence, per-event statistics, geographic coverage.
-3. **Split design (not yet finalized)**
-   - First, inspect the official LADI v2 splits and event structure: which events exist, how images are distributed across them, and whether the official splits already separate events.
-   - The primary study will evaluate generalization to **unseen disaster events**, with test events held out entirely from training.
-   - A random or in-distribution baseline may be added later, only if it is methodologically justified (for example, to measure the generalization gap, with the in-distribution test set kept fully separate from the held-out unseen events).
-4. **Training** — fine-tune each model with shared hyperparameters and seeds, defined in `configs/`.
-5. **Evaluation** — compute metrics on held-out events (and on any justified baseline split); record efficiency measures.
+1. **Dataset audit** — done; see [`docs/dataset_audit.md`](docs/dataset_audit.md).
+2. **Data acquisition** — download the official resized JPEG archive, which keeps EXIF GPS (not yet done).
+3. **Split design (frozen; see [`docs/methodology.md`](docs/methodology.md))**
+   - The official 2023 test set is **untouched** until final evaluation and is never used for model selection.
+   - The official validation split shares events with training, so it is **not** used as the model-selection criterion.
+   - Development uses **5-fold event-grouped (leave-event-out) cross-validation** on train + validation. Event groups are checked with EXIF and frozen in `configs/` before any training.
+   - A random or in-distribution baseline may be added later, only if it is methodologically justified.
+4. **Training** — select each model's configuration by mean grouped-CV mAP with an equal tuning budget, then retrain on the full development pool (3 seeds).
+5. **Evaluation** — evaluate once on the 2023 test set; report bootstrap CIs, per-event results and efficiency measures.
 6. **Geospatial visualization** — map predictions and errors using image coordinates (GeoPandas).
 7. **Analysis and writing** — tables and figures to `results/` and `figures/`; manuscript in `paper/`.
 
@@ -88,4 +94,4 @@ For GPU training, install the PyTorch build that matches your CUDA version from 
 ## Authors
 
 - Simbarashe Simbanegavi
-- Happyness
+- Happyness Simbanegavi

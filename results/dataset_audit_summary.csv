@@ -1,0 +1,28 @@
+label_set,label,label_type,train_n,train_pos,train_pct,val_n,val_pos,val_pct,test_n,test_pos,test_pct,train_neg_to_pos_ratio,test_to_train_prevalence_ratio,note
+v2,bridges_any,presence,8030,575,7.16,893,49,5.49,1049,53,5.05,12.97,0.71,
+v2,bridges_damage,damage,8030,26,0.32,893,2,0.22,1049,0,0.0,307.85,0.0,no positives in test; AP undefined on test
+v2,buildings_affected,damage,8030,1371,17.07,893,167,18.7,1049,47,4.48,4.86,0.26,
+v2,buildings_any,presence,8030,4768,59.38,893,523,58.57,1049,760,72.45,0.68,1.22,
+v2,buildings_destroyed,damage,8030,180,2.24,893,29,3.25,1049,11,1.05,43.61,0.47,fewer than 25 test positives; high-variance test metrics
+v2,buildings_major,damage,8030,199,2.48,893,30,3.36,1049,17,1.62,39.35,0.65,fewer than 25 test positives; high-variance test metrics
+v2,buildings_minor,damage,8030,365,4.55,893,43,4.82,1049,20,1.91,21.0,0.42,fewer than 25 test positives; high-variance test metrics
+v2,debris_any,damage,8030,674,8.39,893,89,9.97,1049,30,2.86,10.91,0.34,
+v2,flooding_any,damage,8030,1455,18.12,893,166,18.59,1049,82,7.82,4.52,0.43,
+v2,flooding_structures,damage,8030,443,5.52,893,56,6.27,1049,12,1.14,17.13,0.21,fewer than 25 test positives; high-variance test metrics
+v2,roads_any,presence,8030,5288,65.85,893,584,65.4,1049,846,80.65,0.52,1.22,
+v2,roads_damage,damage,8030,360,4.48,893,47,5.26,1049,11,1.05,21.31,0.23,fewer than 25 test positives; high-variance test metrics
+v2,trees_any,presence,8030,7263,90.45,893,803,89.92,1049,977,93.14,0.11,1.03,
+v2,trees_damage,damage,8030,1964,24.46,893,229,25.64,1049,108,10.3,3.09,0.42,
+v2,water_any,presence,8030,5288,65.85,893,569,63.72,1049,499,47.57,0.52,0.72,
+v2a,bridges_any,presence,8030,575,7.16,893,49,5.49,1049,53,5.05,12.97,0.71,
+v2a,buildings_any,presence,8030,4768,59.38,893,523,58.57,1049,760,72.45,0.68,1.22,
+v2a,buildings_affected_or_greater,damage,8030,1488,18.53,893,182,20.38,1049,48,4.58,4.4,0.25,
+v2a,buildings_minor_or_greater,damage,8030,476,5.93,893,66,7.39,1049,22,2.1,15.87,0.35,fewer than 25 test positives; high-variance test metrics
+v2a,debris_any,damage,8030,674,8.39,893,89,9.97,1049,30,2.86,10.91,0.34,
+v2a,flooding_any,damage,8030,1455,18.12,893,166,18.59,1049,82,7.82,4.52,0.43,
+v2a,flooding_structures,damage,8030,443,5.52,893,56,6.27,1049,12,1.14,17.13,0.21,fewer than 25 test positives; high-variance test metrics
+v2a,roads_any,presence,8030,5288,65.85,893,584,65.4,1049,846,80.65,0.52,1.22,
+v2a,roads_damage,damage,8030,360,4.48,893,47,5.26,1049,11,1.05,21.31,0.23,fewer than 25 test positives; high-variance test metrics
+v2a,trees_any,presence,8030,7263,90.45,893,803,89.92,1049,977,93.14,0.11,1.03,
+v2a,trees_damage,damage,8030,1964,24.46,893,229,25.64,1049,108,10.3,3.09,0.42,
+v2a,water_any,presence,8030,5288,65.85,893,569,63.72,1049,499,47.57,0.52,0.72,
