@@ -1,0 +1,84 @@
+# ---- Datasets ----
+data/*
+!data/.gitkeep
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.h5
+*.hdf5
+*.parquet
+*.tfrecord
+
+# ---- Model checkpoints / weights ----
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+runs/
+lightning_logs/
+wandb/
+mlruns/
+
+# ---- Virtual environments ----
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# ---- Python cache ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# ---- AWS credentials and secrets ----
+.aws/
+credentials
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+secrets/
+*secret*
+*credentials*.json
+
+# ---- Large outputs ----
+# results/: ignore everything by default, then allow small
+# reproducibility summaries (CSV, JSON, TXT) in any subfolder.
+results/**
+!results/**/
+!results/.gitkeep
+!results/**/*.csv
+!results/**/*.json
+!results/**/*.txt
+# ...but keep per-image predictions and raw outputs ignored,
+# even when they are CSV/JSON.
+results/**/predictions/
+results/**/*pred*.csv
+results/**/*pred*.json
+results/**/raw/
+outputs/
+logs/
+*.log
+*.npy
+*.npz
+*.pkl
+
+# ---- Temporary notebook files ----
+.ipynb_checkpoints/
+*-checkpoint.ipynb
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
