@@ -1,0 +1,57 @@
+event_group,images,points_sampled,points_geocoded,points_matched_best,points_matched_any,status,fema_declarations
+2022-09_hurricane_ian,2244,6,6,6,6,verified_single_declaration,DR-4675 FL HURRICANE IAN - SEMINOLE TRIBE OF FLORIDA (Hurricane) [6/6] | DR-4673 FL HURRICANE IAN (Hurricane) [6/6] | EM-3584 FL TROPICAL STORM IAN (Hurricane) [6/6]
+2021-08_hurricane_ida,1770,6,6,6,6,verified_single_declaration,DR-4611 LA HURRICANE IDA (Hurricane) [6/6] | EM-3568 LA TROPICAL STORM IDA (Hurricane) [6/6]
+2016-10_hurricane_matthew,1133,6,6,3,6,verified_multi_declaration,EM-3379 GA HURRICANE MATTHEW (Hurricane) [3/6] | DR-4284 GA HURRICANE MATTHEW (Hurricane) [3/6] | EM-3380 NC HURRICANE MATTHEW (Hurricane) [2/6] | DR-4285 NC HURRICANE MATTHEW (Hurricane) [2/6] | DR-4283 FL HURRICANE MATTHEW (Hurricane) [1/6] | EM-3377 FL HURRICANE MATTHEW (Hurricane) [1/6]
+folder_9073,964,6,6,3,6,verified_multi_declaration,EM-3382 LA TROPICAL STORM HARVEY (Hurricane) [3/6] | DR-4345 LA TROPICAL STORM HARVEY (Hurricane) [3/6] | DR-4332 TX HURRICANE HARVEY (Hurricane) [3/6]
+folder_9074,403,6,6,3,6,verified_multi_declaration,EM-3385 FL HURRICANE IRMA (Hurricane) [3/6] | DR-4341 FL HURRICANE IRMA - SEMINOLE TRIBE OF FLORIDA (Hurricane) [3/6] | EM-3388 FL HURRICANE IRMA (Hurricane) [3/6] | DR-4337 FL HURRICANE IRMA (Hurricane) [3/6] | DR-4336 PR HURRICANE IRMA (Hurricane) [2/6] | EM-3387 GA HURRICANE IRMA (Hurricane) [1/6] | DR-4338 GA HURRICANE IRMA (Hurricane) [1/6]
+2022-09_hurricane_fiona,327,6,6,6,6,verified_single_declaration,EM-3583 PR TROPICAL STORM FIONA (Hurricane) [6/6] | DR-4671 PR HURRICANE FIONA (Hurricane) [6/6]
+folder_9075,308,6,6,6,6,verified_single_declaration,EM-3391 PR HURRICANE MARIA (Hurricane) [6/6] | DR-4339 PR HURRICANE MARIA (Hurricane) [6/6]
+2022-07_kentucky_flooding,278,6,6,6,6,verified_single_declaration,"DR-4663 KY SEVERE STORMS, FLOODING, LANDSLIDES, AND MUDSLIDES (Flood) [6/6]"
+folder_9099,231,6,6,5,6,verified_multi_declaration,EM-3405 FL HURRICANE MICHAEL (Hurricane) [5/6] | DR-4399 FL HURRICANE MICHAEL (Hurricane) [5/6] | EM-3406 GA HURRICANE MICHAEL (Hurricane) [1/6] | DR-4400 GA HURRICANE MICHAEL (Hurricane) [1/6]
+2019-05_arkansas_river_flooding,138,6,6,6,6,verified_single_declaration,DR-4441 AR SEVERE STORMS AND FLOODING (Flood) [6/6] | EM-3414 AR SEVERE STORMS AND FLOODING (Flood) [6/6]
+folder_CAP_-_TS_Nicole_Nov_2022,124,6,6,6,6,verified_single_declaration,EM-3587 FL TROPICAL STORM NICOLE (Tropical Storm) [6/6] | EM-3588 FL SEMINOLE TRIBE OF FLORIDA TROPICAL STORM NICOLE (Tropical Storm) [6/6] | DR-4675 FL HURRICANE IAN - SEMINOLE TRIBE OF FLORIDA (Hurricane) [6/6] | DR-4673 FL HURRICANE IAN (Hurricane) [6/6] | EM-3584 FL TROPICAL STORM IAN (Hurricane) [6/6] | DR-4680 FL HURRICANE NICOLE (Hurricane) [6/6]
+folder_9188,110,6,6,6,6,verified_single_declaration,DR-4557 IA SEVERE STORMS (Severe Storm) [6/6] | DR-4561 IA SEVERE STORMS AND STRAIGHT-LINE WINDS (Severe Storm) [6/6]
+folder_9211,93,6,6,4,6,verified_multi_declaration,EM-3565 NY HURRICANE HENRI (Hurricane) [4/6] | EM-3564 CT HURRICANE HENRI (Hurricane) [2/6]
+folder_1013,86,6,6,6,6,verified_single_declaration,EM-3373 SC SEVERE STORMS AND FLOODING (Severe Storm) [6/6] | DR-4241 SC SEVERE STORMS AND FLOODING (Flood) [6/6]
+folder_9096,81,6,6,4,6,verified_multi_declaration,EM-3400 SC HURRICANE FLORENCE (Hurricane) [4/6] | DR-4394 SC HURRICANE FLORENCE (Hurricane) [3/6] | DR-4393 NC HURRICANE FLORENCE (Hurricane) [2/6] | EM-3401 NC HURRICANE FLORENCE (Hurricane) [2/6]
+folder_7063,71,6,6,5,6,verified_multi_declaration,"DR-4317 MO SEVERE STORMS, TORNADOES, STRAIGHT-LINE WINDS AND FLOODING (Flood) [5/6] | DR-4318 AR SEVERE STORMS, TORNADOES, STRAIGHT-LINE WINDS, AND FLOODING (Severe Storm) [1/6]"
+2016-08_louisiana_flooding,60,6,6,6,6,verified_single_declaration,DR-4277 LA SEVERE STORMS AND FLOODING (Flood) [6/6]
+2022-06_montana_flooding,58,6,6,6,6,verified_single_declaration,DR-4655 MT SEVERE STORM AND FLOODING (Flood) [6/6]
+folder_9195,55,6,6,6,6,verified_single_declaration,EM-3547 LA HURRICANE DELTA (Hurricane) [6/6] | DR-4570 LA HURRICANE DELTA (Hurricane) [6/6]
+2015-12_midwest_flooding,41,6,6,6,6,verified_single_declaration,"DR-4250 MO SEVERE STORMS, TORNADOES, STRAIGHT-LINE WINDS, AND FLOODING (Flood) [6/6] | EM-3374 MO SEVERE STORMS, TORNADOES, STRAIGHT-LINE WINDS, AND FLOODING (Flood) [6/6]"
+2019-09_hurricane_dorian,32,6,6,4,6,verified_multi_declaration,DR-4468 FL HURRICANE DORIAN (Hurricane) [4/6] | EM-3420 FL HURRICANE DORIAN (Hurricane) [4/6] | EM-3419 FL HURRICANE DORIAN (Hurricane) [4/6] | DR-4465 NC HURRICANE DORIAN (Hurricane) [2/6] | EM-3423 NC HURRICANE DORIAN (Hurricane) [2/6]
+folder_2033,32,6,6,6,6,verified_single_declaration,"DR-4273 WV SEVERE STORMS, FLOODING, LANDSLIDES, AND MUDSLIDES (Flood) [6/6]"
+folder_9124,27,6,6,6,6,verified_single_declaration,"EM-3412 KS TORNADOES AND FLOODING (Severe Storm) [6/6] | DR-4449 KS SEVERE STORMS, STRAIGHT-LINE WINDS, TORNADOES, FLOODING,LANDSLIDES,AND MUDSLIDES (Severe Storm) [6/6]"
+folder_9216,26,6,6,6,6,verified_single_declaration,"EM-3575 KY SEVERE STORMS, STRAIGHT-LINE WINDS, FLOODING, AND TORNADOES (Tornado) [6/6] | DR-4630 KY SEVERE STORMS, STRAIGHT-LINE WINDS, FLOODING, AND TORNADOES (Tornado) [6/6]"
+2019-03_missouri_river_flooding,23,6,6,3,6,verified_multi_declaration,"DR-4430 IA SEVERE STORMS AND FLOODING (Flood) [3/6] | DR-4421 IA SEVERE STORMS AND FLOODING (Flood) [3/6] | DR-4435 MO SEVERE STORMS, STRAIGHT-LINE WINDS, AND FLOODING (Flood) [3/6]"
+2016-03_gulf_states_flooding,20,6,6,6,6,verified_single_declaration,DR-4263 LA SEVERE STORMS AND FLOODING (Flood) [6/6]
+folder_9082,17,6,6,6,6,verified_single_declaration,DR-4372 MA SEVERE WINTER STORM AND FLOODING (Severe Storm) [6/6]
+2020-07_split_STG_Test_10062022_26.2_-98.1,16,6,6,6,6,verified_single_declaration,EM-3530 TX HURRICANE HANNA (Hurricane) [6/6]
+folder_9191,16,6,6,6,6,verified_single_declaration,DR-4562 OR WILDFIRES AND STRAIGHT-LINE WINDS (Fire) [6/6] | FM-5356 OR BEACHIE CREEK LIONSHEAD FIRE COMPLEX (Fire) [6/6] | EM-3542 OR WILDFIRES (Fire) [5/6] | FM-5354 OR TWO FOUR TWO FIRE (Fire) [3/6] | FM-5372 OR BRATTAIN FIRE (Fire) [1/6] | FM-5367 OR SOUTH OBENCHAIN FIRE (Fire) [1/6] | FM-5364 OR ALMEDA GLENDOWER FIRE (Fire) [1/6] | FM-5362 OR ECHO MOUNTAIN FIRE COMPLEX (Fire) [1/6]
+2021-02_louisiana_winter_storm,13,6,6,6,6,verified_single_declaration,EM-3556 LA SEVERE WINTER STORM (Severe Ice Storm) [6/6] | DR-4590 LA SEVERE WINTER STORMS (Severe Ice Storm) [6/6]
+folder_3041,13,6,6,6,6,verified_single_declaration,DR-4280 FL HURRICANE HERMINE (Hurricane) [6/6]
+folder_5055,12,6,6,6,6,verified_single_declaration,"DR-4297 GA SEVERE STORMS, TORNADOES, STRAIGHT-LINE WINDS, AND FLOODING (Tornado) [6/6]"
+folder_9118,11,5,5,5,5,verified_single_declaration,DR-4457 NH SEVERE STORM AND FLOODING (Severe Storm) [5/5]
+2016-07_split_5_46.2_-91.4,9,6,6,6,6,verified_single_declaration,DR-4276 WI SEVERE STORMS AND FLOODING (Severe Storm) [6/6]
+folder_9173,9,4,4,4,4,verified_single_declaration,DR-4473 PR EARTHQUAKES (Earthquake) [4/4] | EM-3426 PR EARTHQUAKES (Earthquake) [4/4]
+folder_9121,8,6,6,6,6,verified_single_declaration,DR-4444 ND FLOODING (Flood) [6/6]
+folder_9177,8,5,5,5,5,verified_single_declaration,DR-4547 MI SEVERE STORMS AND FLOODING (Dam/Levee Break) [5/5]
+folder_9150,7,6,6,6,6,verified_single_declaration,EM-3416 LA TROPICAL STORM BARRY (Coastal Storm) [6/6] | DR-4458 LA HURRICANE BARRY (Hurricane) [6/6] | DR-4462 LA FLOODING (Flood) [2/6]
+folder_6064,6,6,6,6,6,verified_single_declaration,DR-4323 ND FLOODING (Flood) [6/6]
+folder_9109,5,5,5,5,5,verified_single_declaration,DR-4413 AK EARTHQUAKE (Earthquake) [5/5] | EM-3410 AK EARTHQUAKE (Earthquake) [5/5]
+folder_9171,5,4,4,3,4,verified_multi_declaration,"DR-4472 NY SEVERE STORMS, STRAIGHT-LINE WINDS, AND FLOODING (Severe Storm) [3/4] | DR-4474 VT SEVERE STORM AND FLOODING (Severe Storm) [1/4]"
+folder_9197,5,5,5,5,5,verified_single_declaration,DR-4576 MS HURRICANE ZETA (Hurricane) [5/5] | EM-3550 MS HURRICANE ZETA (Hurricane) [5/5]
+folder_9214,5,3,3,3,3,verified_single_declaration,FM-5413 CA CALDOR FIRE (Fire) [3/3] | EM-3571 CA CALDOR FIRE (Fire) [3/3] | DR-4619 CA WILDFIRES (Fire) [3/3]
+folder_9095,4,2,2,2,2,verified_single_declaration,"DR-4402 WI SEVERE STORMS, TORNADOES, STRAIGHT-LINE WINDS, FLOODING, AND LANDSLIDES (Flood) [2/2]"
+2017-07_split_5_44.1_-91.4,3,3,3,3,3,verified_single_declaration,"DR-4343 WI SEVERE STORMS, STRAIGHT-LINE WINDS, FLOODING, LANDSLIDES, AND MUD (Severe Storm) [3/3]"
+folder_9119,3,1,1,1,1,verified_single_declaration,"DR-4427 TN SEVERE STORMS, FLOODING, LANDSLIDES, AND MUDSLIDES (Flood) [1/1]"
+2020-01_split_5_41.7_-71.2,2,1,1,0,0,no_match,
+2020-08_split_5_30.0_-90.8,2,1,1,1,1,verified_single_declaration,EM-3538 LA TROPICAL STORMS LAURA  AND MARCO (Hurricane) [1/1] | DR-4559 LA HURRICANE LAURA (Hurricane) [1/1]
+folder_CAP_-_CA_SAR_22M0333A,2,2,2,2,2,verified_single_declaration,FM-5448 NV JOY LAKE FIRE (Fire) [2/2]
+2017-01_split_5_31.3_-89.3,1,1,1,1,1,verified_single_declaration,"DR-4295 MS SEVERE STORMS, TORNADOES, STRAIGHT-LINE WINDS, AND FLOODING (Tornado) [1/1]"
+2018-04_split_5_22.2_-159.6,1,1,1,1,1,verified_single_declaration,"DR-4365 HI SEVERE STORMS, FLOODING, LANDSLIDES, AND MUDSLIDES (Flood) [1/1]"
+2020-09_split_5_33.0_-92.3,1,1,1,1,1,verified_single_declaration,EM-3543 LA HURRICANE SALLY (Hurricane) [1/1]
+folder_9072,1,1,1,1,1,verified_single_declaration,FM-5196 OR MILLI 0843 CS FIRE (Fire) [1/1]
+folder_9126,1,1,1,1,1,verified_single_declaration,"DR-4452 OR SEVERE STORMS, FLOODING, LANDSLIDES, AND MUDSLIDES (Flood) [1/1]"
+folder_9187,1,1,1,1,1,verified_single_declaration,EM-3535 CT TROPICAL STORM ISAIAS (Hurricane) [1/1] | DR-4580 CT TROPICAL STORM ISAIAS (Hurricane) [1/1]
+folder_9221,1,1,1,1,1,verified_single_declaration,DR-4660 ND SEVERE WINTER STORM AND FLOODING (Severe Storm) [1/1]
